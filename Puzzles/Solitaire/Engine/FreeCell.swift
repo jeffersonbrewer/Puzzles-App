@@ -103,6 +103,33 @@ struct FreeCell: Codable, Equatable {
         }
     }
 
+    /// If `move` is blocked only because the run is longer than the free
+    /// space allows, the most cards that could move there right now.
+    func runLimit(_ move: FreeCellMove) -> Int? {
+        let source = cards(in: move.from)
+        guard move.count > 1, move.from != move.to, move.count <= source.count,
+              pickupCount(move.from, index: source.count - move.count) == move.count,
+              case .tableau(let i) = move.to
+        else { return nil }
+        let lead = source[source.count - move.count]
+        let limit: Int
+        if let top = tableau[i].last {
+            guard Self.stacks(lead, on: top) else { return nil }
+            limit = maxRun(toEmptyColumn: false)
+        } else {
+            limit = maxRun(toEmptyColumn: true)
+        }
+        return move.count > limit ? limit : nil
+    }
+
+    /// A tapped run that fits somewhere but is too long to move, with the limit.
+    func blockedRun(from pile: FreeCellPile, index: Int) -> (count: Int, limit: Int)? {
+        guard let count = pickupCount(pile, index: index), count > 1 else { return nil }
+        let limits = (0..<8).compactMap { runLimit(FreeCellMove(from: pile, count: count, to: .tableau($0))) }
+        guard let limit = limits.max() else { return nil }
+        return (count, limit)
+    }
+
     // MARK: - Changes
 
     mutating func apply(_ move: FreeCellMove) {

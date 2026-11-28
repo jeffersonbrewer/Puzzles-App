@@ -140,6 +140,9 @@ final class FreeCellGame: ObservableObject {
             return
         } else {
             rejections += 1
+            if let blocked = board.blockedRun(from: pile, index: index) {
+                explainLimit(count: blocked.count, limit: blocked.limit)
+            }
         }
     }
 
@@ -149,10 +152,18 @@ final class FreeCellGame: ObservableObject {
         guard acceptsInput else { return false }
         guard board.isLegal(move) else {
             rejections += 1
+            if let limit = board.runLimit(move) { explainLimit(count: move.count, limit: limit) }
             return false
         }
         perform(move)
         return true
+    }
+
+    /// Says why a run couldn't move: there isn't room to move it a card at a time.
+    private func explainLimit(count: Int, limit: Int) {
+        let cells = board.emptyCells, columns = board.emptyColumns
+        let space = "\(cells) free cell\(cells == 1 ? "" : "s")" + (columns > 0 ? " and \(columns) empty column\(columns == 1 ? "" : "s")" : "")
+        hint = FreeCellHint(text: "Not enough room to move \(count) cards. With \(space), you can move up to \(limit) at once.")
     }
 
     private func perform(_ move: FreeCellMove) {
