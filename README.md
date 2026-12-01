@@ -1,6 +1,6 @@
 # Puzzles
 
-A personal, ad-free puzzle app for iPhone, built with SwiftUI. It has Sudoku, Solitaire (Klondike, FreeCell and Spider), Nonograms and Checkers, and is set up so more games can be added alongside them.
+A personal, ad-free puzzle app for iPhone, built with SwiftUI. It has Sudoku, Solitaire (Klondike, FreeCell and Spider), Nonograms, Checkers and Mahjong, and is set up so more games can be added alongside them.
 
 ## Sudoku features
 
@@ -45,6 +45,16 @@ A personal, ad-free puzzle app for iPhone, built with SwiftUI. It has Sudoku, So
 - **Undo** takes back your move and the computer's reply. **Hint** outlines a good move.
 - **Lessons** on moving, capturing, multiple jumps, kings, winning, safe moves and the two-for-one shot. Each one ends with a position to solve on the board.
 - **Timer** with pause, and your current game is saved automatically.
+
+## Mahjong features
+
+- **Tile-matching solitaire** with the full 144-tile set: three suits, winds, dragons, flowers and seasons. Remove free tiles in matching pairs; any two flowers match, and so do any two seasons.
+- **Three original layouts** shaped for a phone held upright: Garden (72 tiles), Fortress (86) and Pagoda (all 144).
+- **Every deal can be cleared.** Deals are built by playing a random game backwards.
+- **Hint** shows a free pair (tap again for the next one), **Shuffle** moves the remaining tiles when you're stuck, plus **Undo** and **Restart deal**.
+- Blocked tiles are shaded (can be turned off), and the screen tells you how many matches are open.
+- Tile art is drawn in code, follows Light/Dark mode, and the tile backs use your theme color.
+- **Timer** with pause. Your current game is saved automatically.
 
 ## Look and feel
 
@@ -100,6 +110,10 @@ Puzzles/
     Engine/               Board and rules, and the computer opponent (alpha-beta search)
     Game/                 Game state (undo, hints, saving) and the board/game screens
     Lessons/              Lesson text and positions, and the lesson screens
+  Mahjong/
+    MahjongHomeView.swift    Continue, layouts, settings
+    Engine/               Tiles, layouts, matching rules and deal building (no UI)
+    Game/                 Game state (undo, hints, shuffle, timer, saving) and the board/game screens
   Assets.xcassets         App icon and accent color
 tools/                    Python references of the engines, used to build the Sudoku training bank and the Nonograms pictures; checkers_reference.py checks the checkers lesson positions
 ```
