@@ -1,6 +1,6 @@
 # Puzzles
 
-A personal, ad-free puzzle app for iPhone, built with SwiftUI. It has Sudoku, Solitaire (Klondike, FreeCell and Spider) and Nonograms, and is set up so more games can be added alongside them.
+A personal, ad-free puzzle app for iPhone, built with SwiftUI. It has Sudoku, Solitaire (Klondike, FreeCell and Spider), Nonograms and Checkers, and is set up so more games can be added alongside them.
 
 ## Sudoku features
 
@@ -37,6 +37,14 @@ A personal, ad-free puzzle app for iPhone, built with SwiftUI. It has Sudoku, So
 - **Show mistakes as you play** (off by default) marks wrong squares in red and counts them.
 - **Lessons**: How to Play, Lines That Add Up, Overlap, Starting From an Edge, How Far a Run Reaches, Finished Lines and Gaps Too Small. Each walks through example rows, plus a practice puzzle.
 - **Undo**, **Start over**, a **timer** with pause, and your current puzzle is saved automatically.
+
+## Checkers features
+
+- **Play the computer** on Easy, Medium or Hard, and choose whether you move first. American rules: jumps are required, multiple jumps continue in the same turn, and men reaching the far row are crowned kings.
+- **Tap to move.** Tap a piece to see where it can go, then tap the square. For a multiple jump, tap each landing in turn. Pieces that can move get a soft outline (can be turned off).
+- **Undo** takes back your move and the computer's reply. **Hint** outlines a good move.
+- **Lessons** on moving, capturing, multiple jumps, kings, winning, safe moves and the two-for-one shot. Each one ends with a position to solve on the board.
+- **Timer** with pause, and your current game is saved automatically.
 
 ## Look and feel
 
@@ -87,8 +95,13 @@ Puzzles/
     Engine/               Puzzle model, line solver, picture sets (NonogramLibrary.swift is generated)
     Game/                 Game state (marking, undo, hints, timer, saving) and the board/game screens
     Training/             Lesson text and lesson screens
+  Checkers/
+    CheckersHomeView.swift   Continue, new game, lessons, settings
+    Engine/               Board and rules, and the computer opponent (alpha-beta search)
+    Game/                 Game state (undo, hints, saving) and the board/game screens
+    Lessons/              Lesson text and positions, and the lesson screens
   Assets.xcassets         App icon and accent color
-tools/                    Python references of the engines, used to build the Sudoku training bank and the Nonograms pictures
+tools/                    Python references of the engines, used to build the Sudoku training bank and the Nonograms pictures; checkers_reference.py checks the checkers lesson positions
 ```
 
 ### Adding another game

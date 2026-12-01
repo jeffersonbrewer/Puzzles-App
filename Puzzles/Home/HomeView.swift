@@ -6,6 +6,7 @@ enum PuzzleGame: String, CaseIterable, Identifiable {
     case sudoku
     case solitaire
     case nonograms
+    case checkers
 
     var id: String { rawValue }
 
@@ -14,6 +15,7 @@ enum PuzzleGame: String, CaseIterable, Identifiable {
         case .sudoku: return "Sudoku"
         case .solitaire: return "Solitaire"
         case .nonograms: return "Nonograms"
+        case .checkers: return "Checkers"
         }
     }
 
@@ -22,6 +24,7 @@ enum PuzzleGame: String, CaseIterable, Identifiable {
         case .sudoku: return "Classic 9x9 with notes, hints and training"
         case .solitaire: return "Klondike, FreeCell and Spider, with lessons"
         case .nonograms: return "Picture logic puzzles with lessons"
+        case .checkers: return "Play the computer, with lessons"
         }
     }
 
@@ -30,6 +33,7 @@ enum PuzzleGame: String, CaseIterable, Identifiable {
         case .sudoku: return "square.grid.3x3.fill"
         case .solitaire: return "suit.spade.fill"
         case .nonograms: return "square.grid.4x3.fill"
+        case .checkers: return "circle.grid.2x2.fill"
         }
     }
 
@@ -39,6 +43,7 @@ enum PuzzleGame: String, CaseIterable, Identifiable {
         case .sudoku: SudokuHomeView()
         case .solitaire: SolitaireHomeView()
         case .nonograms: NonogramsHomeView()
+        case .checkers: CheckersHomeView()
         }
     }
 }
