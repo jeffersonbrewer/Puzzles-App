@@ -8,17 +8,37 @@ struct NonogramLayout {
     let clueWidth: CGFloat
     let clueHeight: CGFloat
 
-    /// Each clue number takes this fraction of a square.
+    /// Clue numbers are drawn at half a square tall. Vertically each one takes
+    /// this fraction of a square.
     static let slot: CGFloat = 0.62
+    /// Across, each digit takes this fraction of a square, plus a gap after
+    /// each number, so a row with "12" gets more room than one with "2".
+    static let digitWidth: CGFloat = 0.32
+    static let numberGap: CGFloat = 0.24
+
+    /// The numbers to show for a clue. An empty line shows "0".
+    static func numbers(_ clue: [Int]) -> [String] {
+        clue.isEmpty ? ["0"] : clue.map(String.init)
+    }
+
+    /// The width of one clue number, in squares.
+    static func width(of number: String) -> CGFloat {
+        CGFloat(number.count) * digitWidth + numberGap
+    }
+
+    /// The width of a whole row clue, in squares.
+    static func rowWidth(of clue: [Int]) -> CGFloat {
+        numbers(clue).reduce(0) { $0 + width(of: $1) }
+    }
 
     init(puzzle: NonogramPuzzle, size: CGSize) {
         self.puzzle = puzzle
-        let rowSlots = CGFloat(max(1, puzzle.rowClues.map(\.count).max() ?? 1))
+        let rowUnits = puzzle.rowClues.map(Self.rowWidth(of:)).max() ?? Self.width(of: "0")
         let colSlots = CGFloat(max(1, puzzle.columnClues.map(\.count).max() ?? 1))
-        let byWidth = size.width / (CGFloat(puzzle.width) + rowSlots * Self.slot + 0.3)
+        let byWidth = size.width / (CGFloat(puzzle.width) + rowUnits + 0.3)
         let byHeight = size.height / (CGFloat(puzzle.height) + colSlots * Self.slot + 0.3)
         cell = max(8, floor(min(byWidth, byHeight, 64)))
-        clueWidth = ceil(rowSlots * Self.slot * cell + cell * 0.3)
+        clueWidth = ceil(rowUnits * cell + cell * 0.3)
         clueHeight = ceil(colSlots * Self.slot * cell + cell * 0.3)
     }
 
@@ -135,8 +155,11 @@ struct NonogramClues: View {
                     let line = NonoLine.column(c)
                     VStack(spacing: 0) {
                         Spacer(minLength: 0)
-                        ForEach(Array(numbers(puzzle.columnClues[c]).enumerated()), id: \.offset) { _, n in
-                            Text(n).frame(height: cell * NonogramLayout.slot)
+                        ForEach(Array(NonogramLayout.numbers(puzzle.columnClues[c]).enumerated()), id: \.offset) { _, n in
+                            Text(n)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.5)
+                                .frame(height: cell * NonogramLayout.slot)
                         }
                     }
                     .font(font)
@@ -153,8 +176,12 @@ struct NonogramClues: View {
                     let line = NonoLine.row(r)
                     HStack(spacing: 0) {
                         Spacer(minLength: 0)
-                        ForEach(Array(numbers(puzzle.rowClues[r]).enumerated()), id: \.offset) { _, n in
-                            Text(n).frame(width: cell * NonogramLayout.slot)
+                        ForEach(Array(NonogramLayout.numbers(puzzle.rowClues[r]).enumerated()), id: \.offset) { _, n in
+                            // Shrinks a little rather than showing "…" if it's ever tight.
+                            Text(n)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.5)
+                                .frame(width: cell * NonogramLayout.width(of: n))
                         }
                     }
                     .font(font)
@@ -167,10 +194,6 @@ struct NonogramClues: View {
         }
         .frame(width: layout.totalSize.width, height: layout.totalSize.height, alignment: .topLeading)
         .accessibilityHidden(true)
-    }
-
-    private func numbers(_ clue: [Int]) -> [String] {
-        clue.isEmpty ? ["0"] : clue.map(String.init)
     }
 
     private func color(for line: NonoLine) -> Color {
